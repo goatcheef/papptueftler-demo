@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kasse · Papptüftler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-seite="kasse">
+<div class="demo">Demo-Version zur Ansicht · es wird nichts berechnet und nichts gespeichert</div>
+
+<header class="header">
+<div class="wrap">
+<a class="logo" href="index.html">Papptüftler</a>
+<ol class="schritte" aria-label="Bestellschritte">
+<li class="aktiv" aria-current="step">1 · Kasse</li>
+<li>2 · Extras</li>
+<li>3 · Download</li>
+</ol>
+</div>
+</header>
+
+<form id="kasse-form" class="wrap kasse">
+<div class="kasse-links">
+<h1>Fast geschafft. Wohin sollen die Bücher?</h1>
+
+<section class="block">
+<h2>1. Deine Daten</h2>
+<div class="zeile">
+<label class="feld">Vorname<input type="text" name="vorname" autocomplete="given-name" required></label>
+<label class="feld">Nachname<input type="text" name="nachname" autocomplete="family-name" required></label>
+</div>
+<label class="feld" style="flex: none">E-Mail-Adresse<input type="email" name="email" autocomplete="email" required><small>An diese Adresse schicken wir den Download-Link.</small></label>
+<label class="feld" style="max-width: 320px; flex: none">Land<select name="land" autocomplete="country-name"><option>Deutschland</option><option>Österreich</option><option>Schweiz</option></select></label>
+</section>
+
+<section class="block">
+<h2>2. Noch etwas dazu?</h2>
+<p>Diese fünf Bücher passen zum Paket. Einfach ankreuzen, sie landen mit im Download.</p>
+<div id="bumps" class="block" style="gap: 14px"></div>
+</section>
+
+<section class="block" style="gap: 14px">
+<h2>3. Zahlungsart</h2>
+<label class="zahlart"><input type="radio" name="zahlart" value="1" checked>[ZAHLUNGSART 1, z. B. PayPal]</label>
+<label class="zahlart"><input type="radio" name="zahlart" value="2">[ZAHLUNGSART 2, z. B. Kreditkarte]</label>
+<span class="klein" style="font-size: 14px; line-height: 1.5">Die Zahlung läuft über [ZAHLUNGSANBIETER]. Kartendaten gibst du erst dort ein.</span>
+</section>
+</div>
+
+<aside class="bestellung" aria-label="Deine Bestellung">
+<h2>Deine Bestellung</h2>
+<div class="posten haupt">
+<img src="img/cover-band-1.jpg" width="64" height="90" alt="">
+<div><strong>Papptüftler-Paket</strong><span>Band 1 bis 5 und Blitz-Buch, 200 Projekte</span></div>
+<b data-preis="paket">[PREIS] €</b>
+</div>
+<div class="posten"><span>4 Bonus-PDFs</span><b>0,00 €</b></div>
+<div id="posten" class="block" style="gap: 18px" aria-live="polite"></div>
+<div class="summe"><span>Gesamt</span><b id="summe" aria-live="polite">[SUMME] €</b></div>
+<span class="klein" style="margin-top: -10px">inkl. MwSt. · digitale Lieferung, kein Versand</span>
+<label class="zustimmung"><input type="checkbox" id="zustimmung"><span>Ich stimme zu, dass der Download sofort beginnt, und weiß, dass damit mein Widerrufsrecht erlischt. [RECHTSTEXT PRÜFEN]</span></label>
+<p id="fehler" class="fehler" role="alert" hidden>Bitte bestätige den Hinweis zum Widerrufsrecht.</p>
+<button type="submit" class="btn btn-gelb">Zahlungspflichtig bestellen</button>
+<p class="klein" style="line-height: 1.5">Mit der Bestellung akzeptierst du die <a href="#">AGB</a> und die <a href="#">Datenschutzerklärung</a>.</p>
+</aside>
+</form>
+
+<script src="config.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>
